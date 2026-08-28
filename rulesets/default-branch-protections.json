@@ -42,6 +42,10 @@
           "squash",
           "rebase"
         ],
+        "dismissal_restriction": {
+          "allowed_actors": [],
+          "enabled": true
+        },
         "dismiss_stale_reviews_on_push": true,
         "require_code_owner_review": true,
         "require_last_push_approval": false,

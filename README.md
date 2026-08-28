@@ -27,6 +27,7 @@ targets the default branch of every organization repository. It:
 - requires linear history;
 - requires pull requests with one approval and limits merges to squash or rebase;
 - dismisses stale approvals after new pushes;
+- restricts review dismissal to ruleset bypass actors;
 - requires code-owner review where applicable;
 - requires all review threads to be resolved; and
 - requires Conventional Commit subjects using the organization’s approved commit
