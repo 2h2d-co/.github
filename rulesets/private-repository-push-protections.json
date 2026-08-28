@@ -1,0 +1,53 @@
+{
+  "name": "Private repository push protections",
+  "target": "push",
+  "source_type": "Organization",
+  "enforcement": "active",
+  "bypass_actors": [
+    {
+      "actor_id": 1,
+      "actor_type": "OrganizationAdmin",
+      "bypass_mode": "always"
+    },
+    {
+      "actor_id": 29110,
+      "actor_type": "Integration",
+      "bypass_mode": "always"
+    }
+  ],
+  "conditions": {
+    "repository_name": {
+      "exclude": [],
+      "include": [
+        "~ALL"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "type": "file_path_restriction",
+      "parameters": {
+        "restricted_file_paths": [
+          ".github/actions/**/*",
+          ".github/CODEOWNERS",
+          ".github/dependabot.yml",
+          ".github/workflows/**/*",
+          "CODEOWNERS",
+          "docs/CODEOWNERS"
+        ]
+      }
+    },
+    {
+      "type": "max_file_path_length",
+      "parameters": {
+        "max_file_path_length": 255
+      }
+    },
+    {
+      "type": "max_file_size",
+      "parameters": {
+        "max_file_size": 10
+      }
+    }
+  ]
+}
