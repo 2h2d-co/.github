@@ -3,13 +3,7 @@
   "target": "branch",
   "source_type": "Organization",
   "enforcement": "active",
-  "bypass_actors": [
-    {
-      "actor_id": null,
-      "actor_type": "OrganizationAdmin",
-      "bypass_mode": "always"
-    }
-  ],
+  "bypass_actors": [],
   "conditions": {
     "repository_name": {
       "exclude": [],

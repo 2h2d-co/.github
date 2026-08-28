@@ -23,7 +23,7 @@ and the [organization ruleset REST schema](https://docs.github.com/rest/orgs/rul
 targets the default branch of every organization repository. It prevents branch
 deletion and requires linear history.
 
-Organization administrators have an `always` bypass.
+The ruleset has no bypass actors.
 
 ### Default branch pull request ruleset
 
