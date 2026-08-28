@@ -3,13 +3,7 @@
   "target": "branch",
   "source_type": "Organization",
   "enforcement": "active",
-  "bypass_actors": [
-    {
-      "actor_id": 29110,
-      "actor_type": "Integration",
-      "bypass_mode": "exempt"
-    }
-  ],
+  "bypass_actors": [],
   "conditions": {
     "repository_name": {
       "exclude": [],

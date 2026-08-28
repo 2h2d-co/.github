@@ -55,8 +55,9 @@ The ruleset has no bypass actors.
 targets every branch in every organization repository and requires Conventional
 Commit subjects using the organization’s approved commit types.
 
-Dependabot is exempt. Organization administrators and GitHub Actions remain
-subject to the commit-message requirement.
+Dependabot, organization administrators, and GitHub Actions are subject to the
+commit-message requirement. Each repository configures Dependabot with
+ecosystem-appropriate Conventional Commit prefixes.
 
 ### Tag ruleset
 
