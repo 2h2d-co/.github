@@ -1,15 +1,9 @@
 {
-  "name": "Signed commits",
+  "name": "Default branch - Signed commits",
   "target": "branch",
   "source_type": "Organization",
   "enforcement": "active",
-  "bypass_actors": [
-    {
-      "actor_id": 29110,
-      "actor_type": "Integration",
-      "bypass_mode": "exempt"
-    }
-  ],
+  "bypass_actors": [],
   "conditions": {
     "repository_name": {
       "exclude": [],
@@ -20,7 +14,7 @@
     "ref_name": {
       "exclude": [],
       "include": [
-        "~ALL"
+        "~DEFAULT_BRANCH"
       ]
     }
   },

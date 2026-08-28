@@ -36,19 +36,18 @@ targets the default branch of every organization repository. It:
 - requires code-owner review where applicable;
 - requires all review threads to be resolved;
 - requires an extra approval for unattributed Copilot pull requests; and
-- permits squash and rebase merges.
+- permits squash merges.
 
 Organization administrators are exempt so the owner can push directly to a
 default branch when necessary.
 
-### Signed commits ruleset
+### Default branch signed commits ruleset
 
-[`rulesets/signed-commits.json`](rulesets/signed-commits.json) targets every
-branch in every organization repository and requires verified commit
+[`rulesets/signed-commits.json`](rulesets/signed-commits.json) targets the
+default branch of every organization repository and requires verified commit
 signatures.
 
-Dependabot is exempt. No other actor can bypass the rule, so maintainer and
-GitHub Actions commits remain subject to signature verification.
+The ruleset has no bypass actors.
 
 ### Conventional commits ruleset
 
