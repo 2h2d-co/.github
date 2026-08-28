@@ -25,6 +25,7 @@ targets the default branch of every organization repository. It:
 - prevents repository renaming;
 - blocks branch deletion and force pushes;
 - requires linear history;
+- requires verified commit signatures;
 - requires pull requests with one approval and limits merges to squash or rebase;
 - dismisses stale approvals after new pushes;
 - restricts review dismissal to ruleset bypass actors;
@@ -35,6 +36,9 @@ targets the default branch of every organization repository. It:
 
 Organization administrators have an `always` bypass so the owner can push
 directly to a default branch when necessary.
+
+The repository condition uses the `*` naming pattern instead of GitHub’s `~ALL`
+sentinel because GitHub does not allow rename protection with `~ALL`.
 
 ### Tag ruleset
 

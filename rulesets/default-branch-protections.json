@@ -14,7 +14,7 @@
     "repository_name": {
       "exclude": [],
       "include": [
-        "~ALL"
+        "*"
       ],
       "protected": true
     },
@@ -34,6 +34,9 @@
     },
     {
       "type": "required_linear_history"
+    },
+    {
+      "type": "required_signatures"
     },
     {
       "type": "pull_request",
