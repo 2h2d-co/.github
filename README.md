@@ -25,20 +25,38 @@ targets the default branch of every organization repository. It:
 - prevents repository renaming;
 - blocks branch deletion and force pushes;
 - requires linear history;
-- requires verified commit signatures;
 - requires pull requests with one approval and limits merges to squash;
 - dismisses stale approvals after new pushes;
 - restricts review dismissal to ruleset bypass actors;
 - requires code-owner review where applicable;
-- requires all review threads to be resolved; and
-- requires Conventional Commit subjects using the organization’s approved commit
-  types.
+- requires all review threads to be resolved.
 
 Organization administrators have an `always` bypass so the owner can push
 directly to a default branch when necessary.
 
 The repository condition uses the `*` naming pattern instead of GitHub’s `~ALL`
 sentinel because GitHub does not allow rename protection with `~ALL`.
+
+### Signed commits ruleset
+
+[`rulesets/signed-commits.json`](rulesets/signed-commits.json) targets every
+branch in every organization repository and requires verified commit
+signatures.
+
+Dependabot is exempt. GitHub Actions has an `always` bypass to preserve the
+`tree-sitter-wasms` maintenance workflow, which creates its validated update
+commit locally before pushing the automation branch. Organization administrators
+are not bypass actors, so maintainer commits remain subject to signature
+verification.
+
+### Conventional commits ruleset
+
+[`rulesets/conventional-commits.json`](rulesets/conventional-commits.json)
+targets every branch in every organization repository and requires Conventional
+Commit subjects using the organization’s approved commit types.
+
+Dependabot is exempt. Organization administrators and GitHub Actions remain
+subject to the commit-message requirement.
 
 ### Tag ruleset
 
