@@ -26,7 +26,7 @@ targets the default branch of every organization repository. It:
 - blocks branch deletion and force pushes;
 - requires linear history;
 - requires verified commit signatures;
-- requires pull requests with one approval and limits merges to squash or rebase;
+- requires pull requests with one approval and limits merges to squash;
 - dismisses stale approvals after new pushes;
 - restricts review dismissal to ruleset bypass actors;
 - requires code-owner review where applicable;
