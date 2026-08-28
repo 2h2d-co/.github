@@ -28,7 +28,7 @@
     {
       "type": "commit_message_pattern",
       "parameters": {
-        "name": "Require Conventional Commit subjects",
+        "name": "Require conventional commits",
         "negate": false,
         "operator": "regex",
         "pattern": "^(build|chore|ci|docs|feat|fix|perf|refactor|release|revert|test)(\\([A-Za-z0-9._-]+\\))?(!)?: [^\\r\\n]+(?:\\r?\\n[\\s\\S]*)?$"

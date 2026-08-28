@@ -17,25 +17,29 @@ The files follow GitHub’s
 [organization-ruleset import format](https://github.com/github/ruleset-recipes)
 and the [organization ruleset REST schema](https://docs.github.com/rest/orgs/rules).
 
-### Branch ruleset
+### Default branch history ruleset
 
-[`rulesets/default-branch-protections.json`](rulesets/default-branch-protections.json)
+[`rulesets/default-branch-history.json`](rulesets/default-branch-history.json)
+targets the default branch of every organization repository. It prevents branch
+deletion and requires linear history.
+
+Organization administrators have an `always` bypass.
+
+### Default branch pull request ruleset
+
+[`rulesets/default-branch-pull-requests.json`](rulesets/default-branch-pull-requests.json)
 targets the default branch of every organization repository. It:
 
-- prevents repository renaming;
-- blocks branch deletion and force pushes;
-- requires linear history;
-- requires pull requests with one approval and limits merges to squash;
+- blocks force pushes;
+- requires pull requests with one approval;
 - dismisses stale approvals after new pushes;
-- restricts review dismissal to ruleset bypass actors;
 - requires code-owner review where applicable;
-- requires all review threads to be resolved.
+- requires all review threads to be resolved;
+- requires an extra approval for unattributed Copilot pull requests; and
+- permits squash and rebase merges.
 
-Organization administrators have an `always` bypass so the owner can push
-directly to a default branch when necessary.
-
-The repository condition uses the `*` naming pattern instead of GitHub’s `~ALL`
-sentinel because GitHub does not allow rename protection with `~ALL`.
+Organization administrators are exempt so the owner can push directly to a
+default branch when necessary.
 
 ### Signed commits ruleset
 
@@ -43,11 +47,8 @@ sentinel because GitHub does not allow rename protection with `~ALL`.
 branch in every organization repository and requires verified commit
 signatures.
 
-Dependabot is exempt. GitHub Actions has an `always` bypass to preserve the
-`tree-sitter-wasms` maintenance workflow, which creates its validated update
-commit locally before pushing the automation branch. Organization administrators
-are not bypass actors, so maintainer commits remain subject to signature
-verification.
+Dependabot is exempt. No other actor can bypass the rule, so maintainer and
+GitHub Actions commits remain subject to signature verification.
 
 ### Conventional commits ruleset
 
