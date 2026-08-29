@@ -1,5 +1,5 @@
 {
-  "name": "Default branch - Prevent deletion & require linear history",
+  "name": "Default branch - Prevent deletion",
   "target": "branch",
   "source_type": "Organization",
   "enforcement": "active",
@@ -21,9 +21,6 @@
   "rules": [
     {
       "type": "deletion"
-    },
-    {
-      "type": "required_linear_history"
     }
   ]
 }

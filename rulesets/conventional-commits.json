@@ -1,5 +1,5 @@
 {
-  "name": "Conventional commits",
+  "name": "All branches - Require conventional commits",
   "target": "branch",
   "source_type": "Organization",
   "enforcement": "active",

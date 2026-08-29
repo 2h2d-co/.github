@@ -17,11 +17,27 @@ The files follow GitHub’s
 [organization-ruleset import format](https://github.com/github/ruleset-recipes)
 and the [organization ruleset REST schema](https://docs.github.com/rest/orgs/rules).
 
-### Default branch history ruleset
+### Default branch deletion ruleset
 
-[`rulesets/default-branch-history.json`](rulesets/default-branch-history.json)
-targets the default branch of every organization repository. It prevents branch
-deletion and requires linear history.
+[`rulesets/default-branch-prevent-deletion.json`](rulesets/default-branch-prevent-deletion.json)
+targets the default branch of every organization repository and prevents branch
+deletion.
+
+The ruleset has no bypass actors.
+
+### Default branch force-push ruleset
+
+[`rulesets/default-branch-prevent-force-push.json`](rulesets/default-branch-prevent-force-push.json)
+targets the default branch of every organization repository and prevents force
+pushes.
+
+The ruleset has no bypass actors.
+
+### Default branch linear-history ruleset
+
+[`rulesets/default-branch-linear-history.json`](rulesets/default-branch-linear-history.json)
+targets the default branch of every organization repository and requires linear
+history.
 
 The ruleset has no bypass actors.
 
@@ -30,9 +46,9 @@ The ruleset has no bypass actors.
 [`rulesets/default-branch-pull-requests.json`](rulesets/default-branch-pull-requests.json)
 targets the default branch of every organization repository. It:
 
-- blocks force pushes;
 - requires pull requests with one approval;
 - dismisses stale approvals after new pushes;
+- prevents non-exempt actors from dismissing pull request reviews;
 - requires code-owner review where applicable;
 - requires all review threads to be resolved;
 - requires an extra approval for unattributed Copilot pull requests; and
@@ -59,7 +75,12 @@ Dependabot, organization administrators, and GitHub Actions are subject to the
 commit-message requirement. Each repository configures Dependabot with
 ecosystem-appropriate Conventional Commit prefixes.
 
-### Tag ruleset
+## Proposed rulesets
+
+The tag and push rulesets below are retained for later review. They are not
+currently active organization rulesets.
+
+### Proposed tag ruleset
 
 [`rulesets/release-tag-protections.json`](rulesets/release-tag-protections.json)
 targets every tag in every organization repository. It:
@@ -70,7 +91,7 @@ targets every tag in every organization repository. It:
 The tag ruleset has no bypass actors so published tag references remain
 immutable.
 
-### Push ruleset
+### Proposed push ruleset
 
 [`rulesets/private-repository-push-protections.json`](rulesets/private-repository-push-protections.json)
 targets every organization repository. GitHub Team applies push rulesets only to

@@ -1,5 +1,5 @@
 {
-  "name": "Default branch - Signed commits",
+  "name": "Default branch - Require signed commits",
   "target": "branch",
   "source_type": "Organization",
   "enforcement": "active",
