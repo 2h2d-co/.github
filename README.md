@@ -3,6 +3,17 @@
 This repository stores shared GitHub configuration for the `2h2d-co`
 organization.
 
+## Checks
+
+Run `mise run init` after cloning.
+
+- `mise run check` runs the shared repository checks and validates the ruleset
+  files offline. Every file must be a formatted organization ruleset with a
+  unique name, and this README must list it. CI runs the same checks.
+- `mise run rulesets:diff` compares the files with the live organization
+  rulesets and fails on any difference. It only reads from GitHub. It needs a
+  `gh` login that can read organization rulesets, so CI does not run it.
+
 ## Organization rulesets
 
 Import the JSON files in [`rulesets`](rulesets) from:
